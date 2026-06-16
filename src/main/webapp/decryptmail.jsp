@@ -1,6 +1,4 @@
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1"%>
-<%@ page import="java.sql.*" %>
-<%@ page import="com.gmailsecurity.EmailDAO" %>
 <%@ page import="com.gmailsecurity.AESEncryption" %>
 <!DOCTYPE html>
 <html>
@@ -13,7 +11,6 @@
 
 <%
 String userEmail = (String) session.getAttribute("userEmail");
-String aesKey = (String) session.getAttribute("aesKey");
 if(userEmail == null) {
     response.sendRedirect("index.jsp");
     return;
@@ -27,51 +24,52 @@ if(userEmail == null) {
 
 <div class="nav">
   <a href="sendmail.jsp">SendMail</a>
-  <a href="inbox.jsp">SearchMail</a>
+  <a href="searchkey.jsp">SearchKey</a>
   <a href="decryptmail.jsp">DecryptMail</a>
   <a href="logout.jsp">SignOut</a>
 </div>
 
-<div class="form-container">
-  <h2>Decrypt Mail</h2>
-
 <%
-String emailId = request.getParameter("id");
-if(emailId != null) {
+String decryptedMsg = "";
+String errorMsg = "";
+if(request.getMethod().equalsIgnoreCase("POST")) {
+    String encryptedMsg = request.getParameter("encryptedMsg");
+    String privateKey = request.getParameter("privateKey");
     try {
-        ResultSet rs = EmailDAO.getEmailById(Integer.parseInt(emailId));
-        if(rs.next()) {
-            String encryptedMsg = rs.getString("encrypted_message");
-            String senderEmail = rs.getString("sender_email");
-            String subject = rs.getString("subject");
-            String sentAt = rs.getTimestamp("sent_at").toString();
-
-            // Decrypt using sender's key - for demo we use current user's key
-            String decryptedMsg = "";
-            try {
-                decryptedMsg = AESEncryption.decrypt(encryptedMsg, aesKey);
-            } catch(Exception ex) {
-                decryptedMsg = "Cannot decrypt - key mismatch. Encrypted: " + encryptedMsg;
-            }
-%>
-  <table class="email-table">
-    <tr><td><b>From:</b></td><td><%= senderEmail %></td></tr>
-    <tr><td><b>Subject:</b></td><td><%= subject %></td></tr>
-    <tr><td><b>Date:</b></td><td><%= sentAt %></td></tr>
-    <tr><td><b>Encrypted Message:</b></td><td><%= encryptedMsg %></td></tr>
-    <tr><td><b>Decrypted Message:</b></td><td><%= decryptedMsg %></td></tr>
-  </table>
-<%
-        }
+        decryptedMsg = AESEncryption.decrypt(encryptedMsg, privateKey);
     } catch(Exception e) {
-        out.println("Error: " + e.getMessage());
+        errorMsg = "Decryption Failed! Invalid key or message.";
     }
-} else {
-%>
-  <p>No email selected. Go to <a href="inbox.jsp">Inbox</a> to select an email.</p>
-<%
 }
 %>
+
+<div class="form-container">
+  <h2>Decrypt Mail</h2>
+  <% if(!errorMsg.isEmpty()) { %>
+    <p class="error"><%= errorMsg %></p>
+  <% } %>
+  <form action="decryptmail.jsp" method="post">
+    <table>
+      <tr>
+        <td>Encrypted Msg:</td>
+        <td><textarea name="encryptedMsg" rows="4" cols="40" required></textarea></td>
+      </tr>
+      <tr>
+        <td>PrivateKey:</td>
+        <td><input type="text" name="privateKey" size="40" required></td>
+      </tr>
+      <tr>
+        <td colspan="2">
+          <input type="submit" value="Decrypt">
+          <input type="reset" value="Reset">
+        </td>
+      </tr>
+    </table>
+  </form>
+  <% if(!decryptedMsg.isEmpty()) { %>
+    <br>
+    <p class="msg">Message: <b><%= decryptedMsg %></b></p>
+  <% } %>
 </div>
 
 <div class="footer">

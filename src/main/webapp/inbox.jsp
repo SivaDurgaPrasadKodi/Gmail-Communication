@@ -25,7 +25,7 @@ if(userEmail == null) {
 
 <div class="nav">
   <a href="sendmail.jsp">SendMail</a>
-  <a href="inbox.jsp">SearchMail</a>
+  <a href="searchkey.jsp">SearchKey</a>
   <a href="decryptmail.jsp">DecryptMail</a>
   <a href="logout.jsp">SignOut</a>
 </div>

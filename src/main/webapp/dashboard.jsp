@@ -26,7 +26,7 @@ if(userEmail == null) {
 
 <div class="nav">
   <a href="sendmail.jsp">SendMail</a>
-  <a href="inbox.jsp">SearchMail</a>
+  <a href="searchkey.jsp">SearchKey</a>
   <a href="decryptmail.jsp">DecryptMail</a>
   <a href="logout.jsp">SignOut</a>
 </div>
@@ -40,8 +40,8 @@ if(userEmail == null) {
       <h3>Send Mail</h3>
       <p>Send encrypted emails securely</p>
     </div>
-    <div class="card" onclick="location.href='inbox.jsp'">
-      <h3>Inbox</h3>
+    <div class="card" onclick="location.href='searchkey.jsp'">
+      <h3>Search Key</h3>
       <p>View your received emails</p>
     </div>
     <div class="card" onclick="location.href='decryptmail.jsp'">

@@ -4,6 +4,7 @@
 <%@ page import="java.io.*" %>
 <%@ page import="com.gmailsecurity.UserDAO" %>
 <%@ page import="com.gmailsecurity.AESEncryption" %>
+<%@ page import="com.gmailsecurity.EmailSender" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -47,8 +48,9 @@ if(request.getMethod().equalsIgnoreCase("POST")) {
             String aesKey = AESEncryption.generateKey();
             boolean success = UserDAO.registerUser(name, email, password, dob, profession, phone, aesKey);
             if(success) {
+                EmailSender.sendSecretKey(email, name, aesKey);
                 UserDAO.logActivity(email, "User Registered", request.getRemoteAddr());
-                msg = "Registration Successful! Your secret key has been generated. Please Login.";
+                msg = "Registration Successful! Your secret key has been sent to your Gmail. Please check your inbox.";
             } else {
                 msg = "Registration Failed. Try again.";
             }
@@ -58,7 +60,6 @@ if(request.getMethod().equalsIgnoreCase("POST")) {
     }
 }
 
-// Generate CAPTCHA
 String captcha = String.valueOf((int)(Math.random() * 9000) + 1000);
 session.setAttribute("captcha", captcha);
 %>
