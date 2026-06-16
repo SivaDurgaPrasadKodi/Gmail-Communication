@@ -1,10 +1,10 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="java.sql.*" %>
 <%@ page import="com.gmailsecurity.EmailDAO" %>
 <!DOCTYPE html>
 <html>
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Dashboard</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -37,19 +37,19 @@ if(userEmail == null) {
 
   <div class="dashboard-cards">
     <div class="card" onclick="location.href='sendmail.jsp'">
-      <h3>📧 Send Mail</h3>
+      <h3>Send Mail</h3>
       <p>Send encrypted emails securely</p>
     </div>
     <div class="card" onclick="location.href='inbox.jsp'">
-      <h3>📥 Inbox</h3>
+      <h3>Inbox</h3>
       <p>View your received emails</p>
     </div>
     <div class="card" onclick="location.href='decryptmail.jsp'">
-      <h3>🔓 Decrypt Mail</h3>
+      <h3>Decrypt Mail</h3>
       <p>Decrypt received encrypted emails</p>
     </div>
     <div class="card" onclick="location.href='logout.jsp'">
-      <h3>🚪 Logout</h3>
+      <h3>Logout</h3>
       <p>Sign out securely</p>
     </div>
   </div>
